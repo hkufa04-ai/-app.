@@ -8,13 +8,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - name: Unzip project
-        run: unzip -o najaf-project5.zip
-      - name: Download books
-        run: |
-          mkdir -p app/src/main/assets/books
-          curl -L --retry 3 --connect-timeout 30 -o app/src/main/assets/books/qummi.pdf "https://archive.org/download/tfseeralqommyyi/part1_text.pdf"
-          curl -L --retry 3 --connect-timeout 30 -o app/src/main/assets/books/murajaat.pdf "https://hz.turathalanbiaa.com/public/2772.pdf"
-          ls -lh app/src/main/assets/books
+        run: unzip -o najaf-project7.zip
       - name: Install Gradle
         run: |
           curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-7.6.4-bin.zip
@@ -25,4 +19,3 @@ jobs:
         with:
           name: najaf-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-
