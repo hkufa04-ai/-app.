@@ -12,8 +12,8 @@ jobs:
       - name: Download books
         run: |
           mkdir -p app/src/main/assets/books
-          curl -L -o app/src/main/assets/books/qummi.pdf "http://ia802303.us.archive.org/17/items/tfseeralqommyyi/part1_text.pdf"
-          curl -L -o app/src/main/assets/books/murajaat.pdf "https://hz.turathalanbiaa.com/public/2772.pdf"
+          curl -L --retry 3 --connect-timeout 30 -o app/src/main/assets/books/qummi.pdf "https://archive.org/download/tfseeralqommyyi/part1_text.pdf"
+          curl -L --retry 3 --connect-timeout 30 -o app/src/main/assets/books/murajaat.pdf "https://hz.turathalanbiaa.com/public/2772.pdf"
           ls -lh app/src/main/assets/books
       - name: Install Gradle
         run: |
